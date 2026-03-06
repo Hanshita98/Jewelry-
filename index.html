@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURUM — Fine Jewellery</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #B8860B;
+    --gold-light: #D4A843;
+    --gold-pale: #F5EDD3;
+    --gold-dark: #8A6A1F;
+    --silver: #8A8A9A;
+    --silver-light: #D8D8E0;
+    --obsidian: #111;
+    --warm-white: #FDFCFA;
+    --off-white: #F7F4EF;
+    --cream: #F0EBE1;
+    --text-main: #1A1612;
+    --text-mid: #5A5248;
+    --text-soft: #9A9088;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--warm-white);
+    color: var(--text-main);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  .cursor {
+    position: fixed; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.15s;
+  }
+  .cursor-ring {
+    position: fixed; width: 32px; height: 32px;
+    border: 1px solid rgba(184,134,11,0.5); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all 0.18s ease;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    padding: 0 60px; height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(253,252,250,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,134,11,0.12);
+    transition: box-shadow 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif; font-size: 20px; font-weight: 600;
+    letter-spacing: 0.35em; color: var(--gold-dark); text-decoration: none;
+  }
+  .nav-logo span {
+    display: block; font-family: 'Jost', sans-serif; font-size: 8px;
+    font-weight: 300; letter-spacing: 0.5em; color: var(--text-soft); margin-top: 2px;
+  }
+  .nav-links { display: flex; gap: 44px; list-style: none; }
+  .nav-links a {
+    font-weight: 300; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none; transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold); transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold-dark); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em;
+    color: var(--gold-dark); border: 1px solid var(--gold); padding: 10px 24px;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-dark); color: #fff; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 80px 80px 80px;
+  }
+  .hero-eyebrow {
+    font-size: 10px; font-weight: 300; letter-spacing: 0.45em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px; display: flex; align-items: center; gap: 16px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 5.5vw, 88px); font-weight: 300; line-height: 0.97;
+    color: var(--text-main); animation: fadeUp 1s 0.12s ease both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-dark); }
+  .hero-subtitle {
+    margin-top: 32px; font-size: 14px; font-weight: 300; letter-spacing: 0.04em;
+    color: var(--text-mid); line-height: 1.9; max-width: 400px;
+    animation: fadeUp 1s 0.24s ease both;
+  }
+  .hero-actions {
+    margin-top: 52px; display: flex; gap: 24px; align-items: center;
+    animation: fadeUp 1s 0.36s ease both;
+  }
+  .btn-primary {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #fff; background: var(--gold-dark); padding: 16px 40px; text-decoration: none; transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold); }
+  .btn-ghost {
+    font-size: 11px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none; display: flex; align-items: center; gap: 10px; transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold-dark); }
+  .btn-ghost span { display: inline-block; width: 30px; height: 1px; background: currentColor; transition: width 0.3s; }
+  .btn-ghost:hover span { width: 50px; }
+  .hero-stats {
+    margin-top: 64px; display: flex; gap: 48px; padding-top: 40px;
+    border-top: 1px solid rgba(184,134,11,0.15); animation: fadeUp 1s 0.48s ease both;
+  }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 400; color: var(--gold-dark); }
+  .stat-label { font-size: 10px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-soft); margin-top: 4px; }
+  .hero-right { position: relative; overflow: hidden; background: var(--cream); }
+  .hero-img-main { width: 100%; height: 100%; object-fit: cover; animation: zoomIn 1.4s ease both; }
+  .hero-img-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(253,252,250,0.3) 0%, transparent 40%); }
+  .hero-badge {
+    position: absolute; bottom: 48px; right: 40px;
+    background: rgba(253,252,250,0.95); padding: 24px 28px; border-left: 3px solid var(--gold);
+    animation: fadeUp 1.2s 0.6s ease both; backdrop-filter: blur(8px);
+  }
+  .hero-badge-label { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .hero-badge-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--text-main); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes zoomIn { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+
+  /* MARQUEE */
+  .marquee-wrapper {
+    overflow: hidden; border-top: 1px solid rgba(184,134,11,0.18); border-bottom: 1px solid rgba(184,134,11,0.18);
+    padding: 13px 0; background: var(--gold-pale);
+  }
+  .marquee-track { display: flex; animation: marquee 22s linear infinite; white-space: nowrap; }
+  .marquee-item {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold-dark); padding: 0 48px; display: flex; align-items: center; gap: 48px;
+  }
+  .marquee-item::after { content: '✦'; color: var(--gold); font-size: 8px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1); }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.9s cubic-bezier(.22,1,.36,1), transform 0.9s cubic-bezier(.22,1,.36,1); }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* SECTIONS */
+  .section { padding: 120px 80px; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 18px; display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 58px); font-weight: 300; line-height: 1.1; color: var(--text-main); }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+  .section-link {
+    font-size: 11px; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none; border-bottom: 1px solid rgba(90,82,72,0.3);
+    padding-bottom: 3px; transition: all 0.3s;
+  }
+  .section-link:hover { color: var(--gold-dark); border-color: var(--gold); }
+
+  /* FEATURED GRID */
+  .featured-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+  .feat-card { position: relative; overflow: hidden; background: var(--off-white); cursor: none; }
+  .feat-card.large { grid-row: span 2; }
+  .feat-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s cubic-bezier(.22,1,.36,1); min-height: 260px; }
+  .feat-card.large img { min-height: 560px; }
+  .feat-card:hover img { transform: scale(1.06); }
+  .feat-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,22,18,0.65) 0%, transparent 55%); }
+  .feat-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 28px; }
+  .feat-material { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px; }
+  .feat-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: #fff; margin-bottom: 4px; }
+  .feat-price { font-size: 13px; font-weight: 200; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; }
+  .feat-btn {
+    position: absolute; top: 20px; right: 20px; width: 38px; height: 38px;
+    background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center;
+    color: var(--gold-dark); font-size: 18px; opacity: 0; transform: translateY(-6px); transition: all 0.35s;
+  }
+  .feat-card:hover .feat-btn { opacity: 1; transform: translateY(0); }
+
+  /* CATEGORIES */
+  .categories { padding: 80px; background: var(--cream); }
+  .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+  .cat-card { position: relative; overflow: hidden; aspect-ratio: 3/4; background: var(--off-white); cursor: none; }
+  .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(.22,1,.36,1); }
+  .cat-card:hover img { transform: scale(1.07); }
+  .cat-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,22,18,0.55) 0%, transparent 60%); }
+  .cat-info { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; }
+  .cat-name { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.18em; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.3); margin-bottom: 8px; }
+  .cat-link { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); text-decoration: none; }
+
+  /* STORY SPLIT */
+  .story-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 660px; }
+  .story-visual { position: relative; overflow: hidden; }
+  .story-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+  .story-split:hover .story-visual img { transform: scale(1.04); }
+  .story-img-label {
+    position: absolute; bottom: 40px; left: 40px;
+    background: rgba(253,252,250,0.93); padding: 16px 22px; border-left: 3px solid var(--gold); backdrop-filter: blur(8px);
+  }
+  .story-img-label span { display: block; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .story-img-label p { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 400; color: var(--text-main); }
+  .story-content { padding: 80px; display: flex; flex-direction: column; justify-content: center; background: var(--off-white); }
+  .story-body { margin-top: 28px; font-size: 15px; font-weight: 300; color: var(--text-mid); line-height: 1.95; max-width: 440px; }
+  .story-features { margin-top: 44px; display: flex; flex-direction: column; }
+  .story-feat-item { display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid rgba(184,134,11,0.1); align-items: flex-start; }
+  .story-feat-icon { width: 36px; height: 36px; border: 1px solid rgba(184,134,11,0.3); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 14px; flex-shrink: 0; }
+  .story-feat-text strong { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0.08em; color: var(--text-main); margin-bottom: 4px; }
+  .story-feat-text p { font-size: 12px; font-weight: 300; color: var(--text-soft); line-height: 1.7; }
+
+  /* PRODUCTS */
+  .products-section { padding: 120px 80px; background: var(--warm-white); }
+  .products-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+  .product-card { cursor: none; }
+  .product-img-wrap { position: relative; overflow: hidden; aspect-ratio: 3/4; background: var(--cream); }
+  .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(.22,1,.36,1); }
+  .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+  .product-actions {
+    position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center;
+    opacity: 0; transform: translateY(10px); transition: all 0.35s;
+  }
+  .product-card:hover .product-actions { opacity: 1; transform: translateY(0); }
+  .product-action-btn {
+    background: rgba(253,252,250,0.95); border: 1px solid rgba(184,134,11,0.2); color: var(--gold-dark);
+    font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.18em; padding: 10px 18px; cursor: none; transition: all 0.25s;
+  }
+  .product-action-btn:hover { background: var(--gold-dark); color: #fff; }
+  .product-tag {
+    position: absolute; top: 14px; left: 14px; background: var(--gold); color: #fff;
+    font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; padding: 5px 10px; font-family: 'Cinzel', serif;
+  }
+  .product-info { padding: 18px 4px 0; }
+  .product-material { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--text-main); margin-bottom: 6px; }
+  .product-price { font-size: 13px; font-weight: 300; color: var(--text-soft); letter-spacing: 0.06em; }
+  .product-stars { color: var(--gold); font-size: 10px; letter-spacing: 0.12em; margin-top: 6px; }
+
+  /* TESTIMONIAL */
+  .testimonial-section {
+    padding: 120px 80px; background: var(--obsidian); text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .testimonial-section::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(184,134,11,0.08) 0%, transparent 70%); pointer-events: none;
+  }
+  .quote-icon { font-family: 'Cormorant Garamond', serif; font-size: 100px; line-height: 0.6; color: var(--gold); opacity: 0.25; margin-bottom: 28px; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3vw, 38px); font-style: italic; font-weight: 300; color: rgba(255,255,255,0.88); line-height: 1.6; max-width: 820px; margin: 0 auto; }
+  .testimonial-divider { width: 40px; height: 1px; background: var(--gold); margin: 40px auto 0; opacity: 0.5; }
+  .testimonial-author { margin-top: 24px; font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold-light); }
+  .testimonial-stars { color: var(--gold); font-size: 13px; letter-spacing: 0.2em; margin-top: 12px; }
+
+  /* MATERIALS */
+  .materials-section { padding: 100px 80px; background: var(--off-white); }
+  .materials-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 60px; background: rgba(184,134,11,0.12); }
+  .mat-card { background: var(--warm-white); padding: 48px 36px; position: relative; overflow: hidden; transition: background 0.3s; }
+  .mat-card:hover { background: var(--gold-pale); }
+  .mat-swatch { width: 52px; height: 52px; border-radius: 50%; margin-bottom: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+  .swatch-gold { background: conic-gradient(from 0deg, #8A6A1F, #F5E8C0, #C9A84C, #F5E8C0, #8A6A1F); }
+  .swatch-white { background: conic-gradient(from 0deg, #bbb, #fff, #ddd, #fff, #bbb); }
+  .swatch-rose { background: conic-gradient(from 0deg, #8B4513, #F0B080, #C97B4B, #F5D5B8, #8B4513); }
+  .swatch-silver { background: conic-gradient(from 0deg, #888, #E8E8E8, #C0C0C0, #fff, #888); }
+  .mat-karat { position: absolute; top: 40px; right: 32px; font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300; color: rgba(184,134,11,0.07); line-height: 1; }
+  .mat-name { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.12em; color: var(--text-main); margin-bottom: 10px; }
+  .mat-desc { font-size: 12px; font-weight: 300; color: var(--text-soft); line-height: 1.9; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    padding: 100px 80px; text-align: center; background: var(--cream);
+    border-top: 1px solid rgba(184,134,11,0.12); border-bottom: 1px solid rgba(184,134,11,0.12); position: relative; overflow: hidden;
+  }
+  .newsletter::before { content: '✦'; position: absolute; font-size: 300px; color: rgba(184,134,11,0.04); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+  .newsletter-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 54px); font-weight: 300; color: var(--text-main); margin-bottom: 14px; }
+  .newsletter-sub { font-size: 13px; font-weight: 300; color: var(--text-soft); letter-spacing: 0.06em; margin-bottom: 48px; }
+  .newsletter-form { display: flex; max-width: 460px; margin: 0 auto; border: 1px solid rgba(184,134,11,0.35); background: var(--warm-white); }
+  .newsletter-input { flex: 1; background: transparent; border: none; outline: none; padding: 16px 22px; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 300; letter-spacing: 0.1em; color: var(--text-main); }
+  .newsletter-input::placeholder { color: var(--text-soft); }
+  .newsletter-btn { background: var(--gold-dark); border: none; color: #fff; padding: 16px 26px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; cursor: none; transition: background 0.3s; }
+  .newsletter-btn:hover { background: var(--gold); }
+
+  /* FOOTER */
+  footer { background: var(--obsidian); padding: 80px 80px 40px; color: rgba(255,255,255,0.6); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 64px; padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .footer-logo { font-family: 'Cinzel', serif; font-size: 24px; font-weight: 600; letter-spacing: 0.3em; color: var(--gold-light); margin-bottom: 20px; }
+  .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: rgba(255,255,255,0.3); line-height: 1.9; max-width: 280px; margin-bottom: 32px; }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-socials a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-decoration: none; transition: all 0.3s; font-family: 'Cinzel', serif; }
+  .footer-socials a:hover { border-color: var(--gold); color: var(--gold-light); }
+  .footer-col-title { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 24px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a { font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.35); text-decoration: none; letter-spacing: 0.05em; transition: color 0.3s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.18); letter-spacing: 0.1em; }
+  .footer-legal { display: flex; gap: 28px; }
+  .footer-legal a { font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.3s; }
+  .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--warm-white); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 50vh; }
+    .hero-left { padding: 60px 28px 40px; }
+    .section, .products-section, .materials-section, .newsletter { padding: 60px 28px; }
+    .featured-grid { grid-template-columns: 1fr 1fr; }
+    .feat-card.large { grid-row: span 1; }
+    .feat-card.large img { min-height: 280px; }
+    .categories-grid, .products-row, .materials-grid { grid-template-columns: 1fr 1fr; }
+    .categories { padding: 60px 28px; }
+    .story-split { grid-template-columns: 1fr; }
+    .story-content { padding: 48px 28px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    footer { padding: 60px 28px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="mainNav">
+  <a href="#" class="nav-logo">AURUM<span>Fine Jewellery Since 1924</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">Diamond</a></li>
+    <li><a href="#">Gold</a></li>
+    <li><a href="#">Silver</a></li>
+    <li><a href="#">Bespoke</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Visit Boutique</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">New Collection — 2025</div>
+    <h1 class="hero-title">Where Light<br>Becomes<br><em>Jewellery</em></h1>
+    <p class="hero-subtitle">Hand-forged from 18K gold and sterling silver, set with conflict-free diamonds. Each piece is a quiet act of permanence in a fleeting world.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Explore Collections</a>
+      <a href="#" class="btn-ghost">Our Atelier <span></span></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">18K</div><div class="stat-label">Pure Gold</div></div>
+      <div><div class="stat-num">925</div><div class="stat-label">Fine Silver</div></div>
+      <div><div class="stat-num">100+</div><div class="stat-label">Years Craft</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img-main" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900&q=90" alt="Luxury diamond ring"/>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-label">New Arrival</div>
+      <div class="hero-badge-text">Solstice Diamond Ring</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrapper">
+  <div class="marquee-track">
+    <div class="marquee-item">18K Yellow Gold</div>
+    <div class="marquee-item">Sterling Silver 925</div>
+    <div class="marquee-item">Conflict-Free Diamonds</div>
+    <div class="marquee-item">Hand Crafted</div>
+    <div class="marquee-item">Ethically Sourced</div>
+    <div class="marquee-item">Bespoke Atelier</div>
+    <div class="marquee-item">Lifetime Guarantee</div>
+    <div class="marquee-item">18K Yellow Gold</div>
+    <div class="marquee-item">Sterling Silver 925</div>
+    <div class="marquee-item">Conflict-Free Diamonds</div>
+    <div class="marquee-item">Hand Crafted</div>
+    <div class="marquee-item">Ethically Sourced</div>
+    <div class="marquee-item">Bespoke Atelier</div>
+    <div class="marquee-item">Lifetime Guarantee</div>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTION -->
+<section class="section" style="background:var(--warm-white)">
+  <div class="section-header">
+    <div class="reveal">
+      <div class="section-label">Curated Selection</div>
+      <h2 class="section-title">The <em>Solstice</em><br>Collection</h2>
+    </div>
+    <a href="#" class="section-link reveal">View All Pieces →</a>
+  </div>
+  <div class="featured-grid">
+    <div class="feat-card large reveal-left">
+      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700&q=85" alt="Diamond Gold Necklace"/>
+      <div class="feat-overlay"></div>
+      <div class="feat-info">
+        <div class="feat-material">18K Gold · Diamond</div>
+        <div class="feat-name">Celestial Necklace</div>
+        <div class="feat-price">From £4,200</div>
+      </div>
+      <div class="feat-btn">+</div>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.1s">
+      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&q=85" alt="Diamond Ring"/>
+      <div class="feat-overlay"></div>
+      <div class="feat-info">
+        <div class="feat-material">18K Gold · Solitaire</div>
+        <div class="feat-name">Aurora Ring</div>
+        <div class="feat-price">From £3,850</div>
+      </div>
+      <div class="feat-btn">+</div>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.15s">
+      <img src="https://images.unsplash.com/photo-1573408301185-9519f94815b1?w=600&q=85" alt="Bracelet"/>
+      <div class="feat-overlay"></div>
+      <div class="feat-info">
+        <div class="feat-material">Sterling Silver</div>
+        <div class="feat-name">Halo Bracelet</div>
+        <div class="feat-price">From £1,140</div>
+      </div>
+      <div class="feat-btn">+</div>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.2s">
+      <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&q=85" alt="Diamond Earrings"/>
+      <div class="feat-overlay"></div>
+      <div class="feat-info">
+        <div class="feat-material">18K White Gold</div>
+        <div class="feat-name">Luna Earrings</div>
+        <div class="feat-price">From £2,280</div>
+      </div>
+      <div class="feat-btn">+</div>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.25s">
+      <img src="https://images.unsplash.com/photo-1629224316810-9d8805b95e76?w=600&q=85" alt="Gold Ring"/>
+      <div class="feat-overlay"></div>
+      <div class="feat-info">
+        <div class="feat-material">18K Rose Gold</div>
+        <div class="feat-name">Soleil Ring</div>
+        <div class="feat-price">From £1,960</div>
+      </div>
+      <div class="feat-btn">+</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <div class="section-header">
+    <div class="reveal">
+      <div class="section-label">Shop By Category</div>
+      <h2 class="section-title">Find Your<br><em>Perfect Piece</em></h2>
+    </div>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal" style="transition-delay:0.05s">
+      <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=85" alt="Diamond Rings"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><div class="cat-name">Diamond Rings</div><a href="#" class="cat-link">Explore →</a></div>
+    </div>
+    <div class="cat-card reveal" style="transition-delay:0.1s">
+      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500&q=85" alt="Gold Necklaces"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><div class="cat-name">Gold Necklaces</div><a href="#" class="cat-link">Explore →</a></div>
+    </div>
+    <div class="cat-card reveal" style="transition-delay:0.15s">
+      <img src="https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?w=500&q=85" alt="Silver Earrings"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><div class="cat-name">Silver Earrings</div><a href="#" class="cat-link">Explore →</a></div>
+    </div>
+    <div class="cat-card reveal" style="transition-delay:0.2s">
+      <img src="https://images.unsplash.com/photo-1573408301185-9519f94815b1?w=500&q=85" alt="Bracelets"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><div class="cat-name">Bracelets</div><a href="#" class="cat-link">Explore →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY SPLIT -->
+<div class="story-split">
+  <div class="story-visual reveal-left">
+    <img src="https://images.unsplash.com/photo-1584661156681-540e80a161d3?w=800&q=90" alt="Jewelry craftsmanship"/>
+    <div class="story-img-label">
+      <span>London Atelier</span>
+      <p>Mayfair, Since 1924</p>
+    </div>
+  </div>
+  <div class="story-content reveal-right">
+    <div class="section-label">Our Promise</div>
+    <h2 class="section-title">Crafted with<br><em>Devotion</em></h2>
+    <p class="story-body">Every piece that leaves our atelier carries a century of accumulated knowledge — the precise angle of a setting, the exact pressure of a burnisher, the warmth of a master's flame.</p>
+    <div class="story-features">
+      <div class="story-feat-item">
+        <div class="story-feat-icon">◆</div>
+        <div class="story-feat-text">
+          <strong>Conflict-Free Diamonds</strong>
+          <p>Every stone is certified by the Kimberley Process and traceable to its origin.</p>
+        </div>
+      </div>
+      <div class="story-feat-item">
+        <div class="story-feat-icon">◈</div>
+        <div class="story-feat-text">
+          <strong>Recycled Precious Metals</strong>
+          <p>Our gold and silver are sourced from certified recycling partners, reducing our footprint.</p>
+        </div>
+      </div>
+      <div class="story-feat-item">
+        <div class="story-feat-icon">✦</div>
+        <div class="story-feat-text">
+          <strong>Lifetime Guarantee</strong>
+          <p>Complimentary annual cleaning, resizing and repairs at any of our boutiques worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section class="products-section">
+  <div class="section-header">
+    <div class="reveal">
+      <div class="section-label">New Arrivals</div>
+      <h2 class="section-title">Just <em>Arrived</em></h2>
+    </div>
+    <a href="#" class="section-link reveal">Full Collection →</a>
+  </div>
+  <div class="products-row">
+    <div class="product-card reveal" style="transition-delay:0.05s">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=500&q=85" alt="Diamond Ring"/>
+        <div class="product-tag">New</div>
+        <div class="product-actions"><button class="product-action-btn">Add to Bag</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-material">18K Gold · Diamond</div>
+        <div class="product-name">Orion Ring</div>
+        <div class="product-price">£3,200</div>
+        <div class="product-stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="product-card reveal" style="transition-delay:0.1s">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=85" alt="Gold Necklace"/>
+        <div class="product-actions"><button class="product-action-btn">Add to Bag</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-material">18K Yellow Gold</div>
+        <div class="product-name">Hera Necklace</div>
+        <div class="product-price">£2,780</div>
+        <div class="product-stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="product-card reveal" style="transition-delay:0.15s">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=500&q=85" alt="Silver Earrings"/>
+        <div class="product-tag">Bestseller</div>
+        <div class="product-actions"><button class="product-action-btn">Add to Bag</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-material">Sterling Silver</div>
+        <div class="product-name">Cascade Earrings</div>
+        <div class="product-price">£890</div>
+        <div class="product-stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="product-card reveal" style="transition-delay:0.2s">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=85" alt="Gold Bracelet"/>
+        <div class="product-actions"><button class="product-action-btn">Add to Bag</button></div>
+      </div>
+      <div class="product-info">
+        <div class="product-material">18K Rose Gold</div>
+        <div class="product-name">Venus Bracelet</div>
+        <div class="product-price">£1,650</div>
+        <div class="product-stars">★★★★☆</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial-section">
+  <div class="quote-icon reveal">"</div>
+  <p class="testimonial-text reveal">To wear Aurum is to carry a small piece of forever. The craftsmanship is unlike anything I have encountered — beauty that only deepens with time, and with memory.</p>
+  <div class="testimonial-divider reveal"></div>
+  <div class="testimonial-author reveal">Isabella Fontaine — London</div>
+  <div class="testimonial-stars reveal">★ ★ ★ ★ ★</div>
+</div>
+
+<!-- MATERIALS -->
+<section class="materials-section">
+  <div class="section-header">
+    <div class="reveal">
+      <div class="section-label">Our Metals</div>
+      <h2 class="section-title">The <em>Elements</em><br>We Work With</h2>
+    </div>
+  </div>
+  <div class="materials-grid">
+    <div class="mat-card reveal" style="transition-delay:0.05s">
+      <div class="mat-swatch swatch-gold"></div>
+      <div class="mat-karat">18K</div>
+      <div class="mat-name">Yellow Gold</div>
+      <div class="mat-desc">Rich, warm, and timeless. Our 18K gold is 75% pure, alloyed for lasting durability without sacrificing brilliance.</div>
+    </div>
+    <div class="mat-card reveal" style="transition-delay:0.1s">
+      <div class="mat-swatch swatch-white"></div>
+      <div class="mat-karat">18K</div>
+      <div class="mat-name">White Gold</div>
+      <div class="mat-desc">Cool, luminous, and platinum-like. Alloyed with palladium and rhodium-plated for a mirror-bright finish.</div>
+    </div>
+    <div class="mat-card reveal" style="transition-delay:0.15s">
+      <div class="mat-swatch swatch-rose"></div>
+      <div class="mat-karat">18K</div>
+      <div class="mat-name">Rose Gold</div>
+      <div class="mat-desc">A romantic blush tone beloved for its warmth. Alloyed with copper for its distinctive, enduring pink hue.</div>
+    </div>
+    <div class="mat-card reveal" style="transition-delay:0.2s">
+      <div class="mat-swatch swatch-silver"></div>
+      <div class="mat-karat">925</div>
+      <div class="mat-name">Sterling Silver</div>
+      <div class="mat-desc">Pure, bright, and classic. Our hallmarked 925 sterling silver is finished to a high-polish, reflective sheen.</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2 class="newsletter-title reveal">Enter the <em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-dark)">Inner Circle</em></h2>
+  <p class="newsletter-sub reveal">Private previews, exclusive events & the stories behind each collection.</p>
+  <div class="newsletter-form reveal">
+    <input class="newsletter-input" type="email" placeholder="Your email address">
+    <button class="newsletter-btn">Join</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">AURUM</div>
+      <p class="footer-tagline">Fine jewellery crafted for those who understand that true luxury is not worn, but felt.</p>
+      <div class="footer-socials">
+        <a href="#">IG</a><a href="#">PI</a><a href="#">TW</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Collections</div>
+      <ul class="footer-links">
+        <li><a href="#">Diamond Rings</a></li>
+        <li><a href="#">Gold Necklaces</a></li>
+        <li><a href="#">Silver Earrings</a></li>
+        <li><a href="#">Bracelets</a></li>
+        <li><a href="#">Brooches</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Bespoke Design</a></li>
+        <li><a href="#">Ring Sizing</a></li>
+        <li><a href="#">Engraving</a></li>
+        <li><a href="#">Restoration</a></li>
+        <li><a href="#">Valuations</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Atelier</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Craftsmanship</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 AURUM Fine Jewellery. All rights reserved.</span>
+    <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+  (function animateRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+  document.querySelectorAll('a, button, .feat-card, .product-card, .cat-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '52px'; ring.style.height = '52px';
+      ring.style.borderColor = 'rgba(184,134,11,0.7)';
+      cursor.style.transform = 'translate(-50%,-50%) scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '32px'; ring.style.height = '32px';
+      ring.style.borderColor = 'rgba(184,134,11,0.5)';
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // Nav shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').style.boxShadow = window.scrollY > 60 ? '0 2px 24px rgba(0,0,0,0.06)' : 'none';
+  });
+</script>
+</body>
+</html>
